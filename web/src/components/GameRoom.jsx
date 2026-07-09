@@ -55,8 +55,14 @@ export default function GameRoom({ roomId, mySymbol, state, onMove, onRematch, o
 
       {opponentLeft && <div className="error-text">Your opponent disconnected. Waiting for a new challenger…</div>}
 
-      <Board board={state.board} onCellClick={(i) => onMove(i)} winnerLine={state.winnerLine} mySymbol={mySymbol} canPlay={canPlay} />
-
+      <Board
+        board={state.board}
+        onCellClick={(i) => onMove(i)}
+        winnerLine={state.winnerLine}
+        winnerSymbol={state.winner}
+        mySymbol={mySymbol}
+        canPlay={canPlay}
+      />
       <div className="actions">
         {state.status === "finished" && (
           <button className="btn btn-blue" onClick={onRematch}>

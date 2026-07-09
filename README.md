@@ -102,3 +102,9 @@ Update `SERVER_URL` in `mobile/src/socket.js` to your machine's LAN IP (e.g. `ht
 ## License
 
 MIT — feel free to fork and adapt for your own portfolio.
+
+# Neon Tic-Tac-Toe
+
+🎮 **[Play it live](https://neon-tic-tac-toe-blue.vercel.app)**
+
+A real-time multiplayer Tic-Tac-Toe game built on the **MERN** stack...
