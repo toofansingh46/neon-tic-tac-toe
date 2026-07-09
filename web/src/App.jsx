@@ -5,6 +5,7 @@ import GameRoom from "./components/GameRoom.jsx";
 import ComputerGame from "./components/ComputerGame.jsx";
 import Footer from "./components/Footer.jsx";
 import Background from "./components/Background.jsx";
+import Splash from "./components/Splash.jsx";
 import { useSettings } from "./hooks/useSettings.js";
 import { useFeedback } from "./hooks/useFeedback.js";
 
@@ -16,6 +17,7 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [opponentLeft, setOpponentLeft] = useState(false);
   const [computerGame, setComputerGame] = useState(null); // { playerName, difficulty } | null
+  const [showSplash, setShowSplash] = useState(true);
   const { soundEnabled, vibrationEnabled, toggleSound, toggleVibration } = useSettings();
   const feedback = useFeedback(soundEnabled, vibrationEnabled);
   const prevOnlineStateRef = useRef(null);
@@ -109,43 +111,49 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <Background />
+      <Background intense={showSplash} />
 
       <div className="app-content">
-        <h1 className="brand">
-          <span className="blue">Neon</span> Tic <span className="red">Tac</span> Toe
-        </h1>
-        <p className="subtitle">Real-time multiplayer · MERN + Socket.IO</p>
-
-        {computerGame ? (
-          <ComputerGame
-            playerName={computerGame.playerName}
-            difficulty={computerGame.difficulty}
-            onLeave={handleLeaveComputer}
-            feedback={feedback}
-          />
-        ) : !roomId || !state ? (
-          <Home
-            onCreate={handleCreate}
-            onJoin={handleJoin}
-            onPlayComputer={handlePlayComputer}
-            error={error}
-            loading={loading}
-            soundEnabled={soundEnabled}
-            vibrationEnabled={vibrationEnabled}
-            onToggleSound={toggleSound}
-            onToggleVibration={toggleVibration}
-          />
+        {showSplash ? (
+          <Splash onEnter={() => setShowSplash(false)} />
         ) : (
-          <GameRoom
-            roomId={roomId}
-            mySymbol={mySymbol}
-            state={state}
-            onMove={handleMove}
-            onRematch={handleRematch}
-            onLeave={handleLeave}
-            opponentLeft={opponentLeft}
-          />
+          <>
+            <h1 className="brand">
+              <span className="blue">Neon</span> Tic <span className="red">Tac</span> Toe
+            </h1>
+            <p className="subtitle">Real-time multiplayer · MERN + Socket.IO</p>
+
+            {computerGame ? (
+              <ComputerGame
+                playerName={computerGame.playerName}
+                difficulty={computerGame.difficulty}
+                onLeave={handleLeaveComputer}
+                feedback={feedback}
+              />
+            ) : !roomId || !state ? (
+              <Home
+                onCreate={handleCreate}
+                onJoin={handleJoin}
+                onPlayComputer={handlePlayComputer}
+                error={error}
+                loading={loading}
+                soundEnabled={soundEnabled}
+                vibrationEnabled={vibrationEnabled}
+                onToggleSound={toggleSound}
+                onToggleVibration={toggleVibration}
+              />
+            ) : (
+              <GameRoom
+                roomId={roomId}
+                mySymbol={mySymbol}
+                state={state}
+                onMove={handleMove}
+                onRematch={handleRematch}
+                onLeave={handleLeave}
+                opponentLeft={opponentLeft}
+              />
+            )}
+          </>
         )}
 
         <Footer />

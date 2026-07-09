@@ -530,7 +530,109 @@ body {
   transform-origin: bottom;
   mask-image: linear-gradient(to top, black 0%, transparent 75%);
   -webkit-mask-image: linear-gradient(to top, black 0%, transparent 75%);
+  opacity: 0.8;
+  transition: opacity 0.6s ease;
   animation: gridScroll 6s linear infinite;
+}
+
+/* Brighter variant used on the splash screen - dialed back once the
+   player enters the actual game so it doesn't distract during play. */
+.background-fx.intense .bg-orb {
+  opacity: 0.55;
+}
+
+.background-fx.intense .bg-glyph {
+  opacity: 0.16;
+}
+
+.background-fx.intense .grid-floor {
+  opacity: 1;
+}
+
+/* --- Splash / landing screen --- */
+
+.splash-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.splash-logo {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.splash-symbol {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 2.6rem;
+  width: 74px;
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  border: 2px solid;
+  animation: splashPulse 2.4s ease-in-out infinite alternate;
+}
+
+.splash-symbol.blue {
+  color: var(--blue);
+  border-color: var(--blue);
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.6), inset 0 0 18px rgba(0, 229, 255, 0.25);
+  text-shadow: 0 0 14px rgba(0, 229, 255, 0.9);
+}
+
+.splash-symbol.red {
+  color: var(--red);
+  border-color: var(--red);
+  box-shadow: 0 0 24px rgba(255, 31, 94, 0.6), inset 0 0 18px rgba(255, 31, 94, 0.25);
+  text-shadow: 0 0 14px rgba(255, 31, 94, 0.9);
+  animation-delay: 0.4s;
+}
+
+@keyframes splashPulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.brand-hero {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+}
+
+.splash-credit {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 12px 0 32px;
+  letter-spacing: 0.03em;
+}
+
+.splash-credit .accent {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.btn-enter {
+  width: auto;
+  padding: 16px 52px;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  animation: enterGlow 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes enterGlow {
+  from {
+    box-shadow: 0 0 18px rgba(0, 229, 255, 0.25);
+  }
+  to {
+    box-shadow: 0 0 34px rgba(0, 229, 255, 0.55);
+  }
 }
 
 @keyframes gridScroll {
@@ -547,6 +649,7 @@ body {
   border-radius: 50%;
   filter: blur(50px);
   opacity: 0.32;
+  transition: opacity 0.6s ease;
   animation-name: floatOrb;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
@@ -576,6 +679,7 @@ body {
   font-weight: 900;
   opacity: 0.07;
   line-height: 1;
+  transition: opacity 0.6s ease;
   animation-name: driftGlyph;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
@@ -603,7 +707,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .grid-floor,
   .bg-orb,
-  .bg-glyph {
+  .bg-glyph,
+  .splash-symbol,
+  .btn-enter {
     animation: none;
   }
 }

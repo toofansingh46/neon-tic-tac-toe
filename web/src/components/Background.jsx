@@ -17,9 +17,9 @@ const GLYPHS = [
   { char: "O", color: "red", top: "35%", left: "4%", size: 55, duration: 20, delay: 4 },
 ];
 
-export default function Background() {
+export default function Background({ intense = false }) {
   return (
-    <div className="background-fx" aria-hidden="true">
+    <div className={`background-fx ${intense ? "intense" : ""}`} aria-hidden="true">
       <div className="grid-floor" />
 
       {ORBS.map((orb, i) => (
