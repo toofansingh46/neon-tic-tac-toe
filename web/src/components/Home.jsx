@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function Home({ onCreate, onJoin, error, loading }) {
+export default function Home({ onCreate, onJoin, onPlayComputer, error, loading }) {
   const [name, setName] = useState("");
   const [roomId, setRoomId] = useState("");
 
@@ -43,6 +43,32 @@ export default function Home({ onCreate, onJoin, error, loading }) {
       >
         Join Room
       </button>
+
+      <div className="divider">or play offline vs computer</div>
+
+      <div className="offline-row">
+        <button
+          className="btn btn-neutral"
+          disabled={!name.trim()}
+          onClick={() => onPlayComputer(name, "easy")}
+        >
+          Easy
+        </button>
+        <button
+          className="btn btn-neutral"
+          disabled={!name.trim()}
+          onClick={() => onPlayComputer(name, "medium")}
+        >
+          Medium
+        </button>
+        <button
+          className="btn btn-neutral"
+          disabled={!name.trim()}
+          onClick={() => onPlayComputer(name, "hard")}
+        >
+          Unbeatable
+        </button>
+      </div>
 
       {error && <div className="error-text">{error}</div>}
     </div>

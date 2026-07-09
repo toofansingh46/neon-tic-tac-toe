@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from "react";
 import { socket } from "./socket.js";
 import Home from "./components/Home.jsx";
 import GameRoom from "./components/GameRoom.jsx";
+import ComputerGame from "./components/ComputerGame.jsx";
 import Footer from "./components/Footer.jsx";
 
 export default function App() {
@@ -11,6 +12,7 @@ export default function App() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [opponentLeft, setOpponentLeft] = useState(false);
+  const [computerGame, setComputerGame] = useState(null); // { playerName, difficulty } | null
 
   useEffect(() => {
     function handleUpdate(newState) {
@@ -76,6 +78,14 @@ export default function App() {
     setOpponentLeft(false);
   }, []);
 
+  const handlePlayComputer = useCallback((name, difficulty) => {
+    setComputerGame({ playerName: name.trim() || "You", difficulty });
+  }, []);
+
+  const handleLeaveComputer = useCallback(() => {
+    setComputerGame(null);
+  }, []);
+
   return (
     <div className="app-shell">
       <h1 className="brand">
@@ -83,8 +93,20 @@ export default function App() {
       </h1>
       <p className="subtitle">Real-time multiplayer · MERN + Socket.IO</p>
 
-      {!roomId || !state ? (
-        <Home onCreate={handleCreate} onJoin={handleJoin} error={error} loading={loading} />
+      {computerGame ? (
+        <ComputerGame
+          playerName={computerGame.playerName}
+          difficulty={computerGame.difficulty}
+          onLeave={handleLeaveComputer}
+        />
+      ) : !roomId || !state ? (
+        <Home
+          onCreate={handleCreate}
+          onJoin={handleJoin}
+          onPlayComputer={handlePlayComputer}
+          error={error}
+          loading={loading}
+        />
       ) : (
         <GameRoom
           roomId={roomId}

@@ -193,6 +193,26 @@ body {
   text-align: center;
 }
 
+.offline-row {
+  display: flex;
+  gap: 10px;
+}
+
+.offline-row .btn {
+  padding: 11px 6px;
+  font-size: 0.72rem;
+}
+
+.btn-neutral {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.btn-neutral:hover {
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.1);
+}
+
 /* --- Game room --- */
 
 .room-header {
