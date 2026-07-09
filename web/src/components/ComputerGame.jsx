@@ -28,7 +28,7 @@ function StatusLine({ status, turn, winner }) {
   );
 }
 
-export default function ComputerGame({ playerName, difficulty, onLeave }) {
+export default function ComputerGame({ playerName, difficulty, onLeave, feedback }) {
   const [board, setBoard] = useState(createEmptyBoard());
   const [turn, setTurn] = useState(HUMAN);
   const [status, setStatus] = useState("playing");
@@ -44,23 +44,30 @@ export default function ComputerGame({ playerName, difficulty, onLeave }) {
     setWinnerLine(null);
   }, []);
 
-  const applyMove = useCallback((currentBoard, index, symbol) => {
-    const nextBoard = [...currentBoard];
-    nextBoard[index] = symbol;
-    const { winner: lineWinner, line } = checkWinner(nextBoard);
+  const applyMove = useCallback(
+    (currentBoard, index, symbol) => {
+      const nextBoard = [...currentBoard];
+      nextBoard[index] = symbol;
+      const { winner: lineWinner, line } = checkWinner(nextBoard);
 
-    setBoard(nextBoard);
-    if (lineWinner) {
-      setStatus("finished");
-      setWinner(lineWinner);
-      setWinnerLine(line);
-    } else if (isDraw(nextBoard)) {
-      setStatus("finished");
-      setWinner("DRAW");
-    } else {
-      setTurn(symbol === HUMAN ? COMPUTER : HUMAN);
-    }
-  }, []);
+      setBoard(nextBoard);
+      feedback.tap(symbol);
+
+      if (lineWinner) {
+        setStatus("finished");
+        setWinner(lineWinner);
+        setWinnerLine(line);
+        feedback.win();
+      } else if (isDraw(nextBoard)) {
+        setStatus("finished");
+        setWinner("DRAW");
+        feedback.draw();
+      } else {
+        setTurn(symbol === HUMAN ? COMPUTER : HUMAN);
+      }
+    },
+    [feedback]
+  );
 
   const handleCellClick = (index) => {
     if (status !== "playing" || turn !== HUMAN || board[index]) return;

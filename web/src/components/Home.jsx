@@ -1,11 +1,38 @@
 import { useState } from "react";
 
-export default function Home({ onCreate, onJoin, onPlayComputer, error, loading }) {
+export default function Home({
+  onCreate,
+  onJoin,
+  onPlayComputer,
+  error,
+  loading,
+  soundEnabled,
+  vibrationEnabled,
+  onToggleSound,
+  onToggleVibration,
+}) {
   const [name, setName] = useState("");
   const [roomId, setRoomId] = useState("");
 
   return (
     <div className="panel">
+      <div className="settings-row">
+        <button
+          type="button"
+          className={`toggle-pill ${soundEnabled ? "on" : "off"}`}
+          onClick={onToggleSound}
+        >
+          <span className="toggle-icon">{soundEnabled ? "🔊" : "🔇"}</span> Sound
+        </button>
+        <button
+          type="button"
+          className={`toggle-pill ${vibrationEnabled ? "on" : "off"}`}
+          onClick={onToggleVibration}
+        >
+          <span className="toggle-icon">{vibrationEnabled ? "📳" : "📴"}</span> Vibration
+        </button>
+      </div>
+
       <div className="field">
         <label>Your name</label>
         <input
