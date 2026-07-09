@@ -4,6 +4,7 @@ import Home from "./components/Home.jsx";
 import GameRoom from "./components/GameRoom.jsx";
 import ComputerGame from "./components/ComputerGame.jsx";
 import Footer from "./components/Footer.jsx";
+import Background from "./components/Background.jsx";
 
 export default function App() {
   const [roomId, setRoomId] = useState(null);
@@ -88,38 +89,42 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <h1 className="brand">
-        <span className="blue">Neon</span> Tic <span className="red">Tac</span> Toe
-      </h1>
-      <p className="subtitle">Real-time multiplayer · MERN + Socket.IO</p>
+      <Background />
 
-      {computerGame ? (
-        <ComputerGame
-          playerName={computerGame.playerName}
-          difficulty={computerGame.difficulty}
-          onLeave={handleLeaveComputer}
-        />
-      ) : !roomId || !state ? (
-        <Home
-          onCreate={handleCreate}
-          onJoin={handleJoin}
-          onPlayComputer={handlePlayComputer}
-          error={error}
-          loading={loading}
-        />
-      ) : (
-        <GameRoom
-          roomId={roomId}
-          mySymbol={mySymbol}
-          state={state}
-          onMove={handleMove}
-          onRematch={handleRematch}
-          onLeave={handleLeave}
-          opponentLeft={opponentLeft}
-        />
-      )}
+      <div className="app-content">
+        <h1 className="brand">
+          <span className="blue">Neon</span> Tic <span className="red">Tac</span> Toe
+        </h1>
+        <p className="subtitle">Real-time multiplayer · MERN + Socket.IO</p>
 
-      <Footer />
+        {computerGame ? (
+          <ComputerGame
+            playerName={computerGame.playerName}
+            difficulty={computerGame.difficulty}
+            onLeave={handleLeaveComputer}
+          />
+        ) : !roomId || !state ? (
+          <Home
+            onCreate={handleCreate}
+            onJoin={handleJoin}
+            onPlayComputer={handlePlayComputer}
+            error={error}
+            loading={loading}
+          />
+        ) : (
+          <GameRoom
+            roomId={roomId}
+            mySymbol={mySymbol}
+            state={state}
+            onMove={handleMove}
+            onRematch={handleRematch}
+            onLeave={handleLeave}
+            opponentLeft={opponentLeft}
+          />
+        )}
+
+        <Footer />
+      </div>
     </div>
   );
 }
