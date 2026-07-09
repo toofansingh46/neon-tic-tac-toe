@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Neon Tic Tac Toe",
+    "slug": "neon-tic-tac-toe",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#060610",
+    "splash": {
+      "backgroundColor": "#060610"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": { "supportsTablet": true },
+    "android": { "adaptiveIcon": { "backgroundColor": "#060610" } }
+  }
+}
